@@ -25,14 +25,14 @@ let package = Package(
         // Main ScreenCaptureKit bindings.
         .target(
             name: "ScreenCaptureKitBridge",
-            dependencies: ["CoreMediaBridge", "MetalBridge"],
+            dependencies: ["SCKCoreMediaBridge", "MetalBridge"],
             path: "Sources/ScreenCaptureKitBridge"),
         // CoreMedia bindings — only the SCStreamFrameInfo attachment readers
         // and SC-specific sample-buffer helpers. Generic CMSampleBuffer /
         // CMBlockBuffer / CMFormatDescription accessors come from
         // apple-cf-rs's CoreMediaBridge.
         .target(
-            name: "CoreMediaBridge",
+            name: "SCKCoreMediaBridge",
             path: "Sources/CoreMedia"),
         // Metal framework bindings (MTLDevice, MTLTexture, etc.) — apple-cf
         // doesn't provide a metal module yet so this stays local.
